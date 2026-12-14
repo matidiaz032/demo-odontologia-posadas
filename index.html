@@ -94,6 +94,8 @@ header .btn{min-height:44px;padding:0 16px}
 .claves{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .claves li{display:flex;gap:12px;align-items:flex-start;color:#e6f0ed}
 .claves svg{flex:none;margin-top:3px}
+.hero-foto{margin-top:34px;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(0,20,16,.35)}
+@media(max-width:900px){.hero-foto{display:none}}
 
 /* pedido de turno */
 .turno{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,28px);display:grid;gap:18px;box-shadow:0 18px 50px rgba(0,20,16,.35)}
@@ -220,6 +222,7 @@ footer b{color:#fff}
       <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#8ee6a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Presupuesto por escrito en la primera consulta</li>
       <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#8ee6a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Urgencias por dolor o golpes, atendidas en el día</li>
     </ul>
+    <img class="hero-foto" src="img/consultorio.jpg" width="960" height="533" alt="Odontólogo conversando con una paciente en el consultorio">
   </div>
 
   <form class="turno" id="turno" aria-labelledby="turno-tit">
@@ -229,7 +232,7 @@ footer b{color:#fff}
     <fieldset><legend>¿A qué hora?</legend><div class="chips" id="c-fr"></div></fieldset>
     <div class="dos">
       <label class="campo" for="nom">Tu nombre <input type="text" id="nom" autocomplete="given-name"></label>
-      <label class="campo" for="os">Obra social <small>si tenés</small><input type="text" id="os" autocomplete="off"></label>
+      <label class="campo" for="os"><span>Obra social <small>(si tenés)</small></span><input type="text" id="os" autocomplete="off"></label>
     </div>
     <div class="chat">
       <p class="chat-tit">Así llega tu mensaje</p>
