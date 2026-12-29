@@ -127,7 +127,7 @@ legend{margin-bottom:8px;padding:0}
 .pasos{margin-top:96px;background:var(--selva);color:#fff;position:relative;overflow:hidden}
 .pasos .cab{padding:72px 0 0}
 .pasos h2{color:#fff}
-.pasos .arco-wrap{position:relative;height:clamp(440px,52vw,560px)}
+.pasos .arco-wrap{position:relative;height:clamp(440px,52vw,560px);touch-action:pan-y}
 .pasos .controles{position:absolute;left:50%;transform:translateX(-50%);top:390px;display:flex;gap:10px;z-index:2}
 .pasos .controles button{appearance:none;width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
 .pasos .controles button:active:not(:disabled){transform:scale(0.97)}
@@ -466,6 +466,14 @@ $('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p>
  ant.addEventListener('click',()=>ir(act-1));sig.addEventListener('click',()=>ir(act+1));
  arco.addEventListener('click',e=>{const b=e.target.closest('.chapa');if(b)ir(+b.dataset.k)});
  $('arco-wrap').addEventListener('keydown',e=>{if(e.key==='ArrowRight')ir(act+1);if(e.key==='ArrowLeft')ir(act-1)});
+ // deslizar con el dedo: más de 40 px de lado y más horizontal que vertical
+ let x0=null,y0=0;
+ const wrap=$('arco-wrap');
+ wrap.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){x0=e.clientX;y0=e.clientY}});
+ wrap.addEventListener('pointerup',e=>{if(x0===null)return;
+  const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))ir(act+(dx<0?1:-1))});
+ wrap.addEventListener('pointercancel',()=>{x0=null});
  tam();addEventListener('resize',tam);
 }
 
