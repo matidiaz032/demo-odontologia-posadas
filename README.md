@@ -4,33 +4,27 @@ Demo de una web de una sola página pensada para consultorios odontológicos de 
 
 **Ver la demo:** https://matidiaz032.github.io/demo-odontologia-posadas/
 
-> "Odontología Lapacho", los profesionales y las fotos son ilustrativos. No es un consultorio real.
+> "Odontología Lapacho", los profesionales, las reseñas y las fotos son ilustrativos. No es un consultorio real.
 
 ## Qué hace
 
-- **Pedir turno por WhatsApp:** el paciente elige tratamiento, día y franja horaria, completa su nombre y obra social, y ve una vista previa del mensaje. El botón abre WhatsApp con el mensaje ya escrito.
-- **Abierto / cerrado en vivo:** muestra si el consultorio está atendiendo ahora, calculado con la zona horaria de Argentina, y resalta el día actual en la tabla de horarios.
-- **Tratamientos en carrusel:** cada tarjeta tiene un botón "Pedir turno para…" que marca ese tratamiento en el formulario y lleva hasta él.
-- **Modo claro y oscuro:** respeta la preferencia del sistema y recuerda la elección del usuario.
-- **Pensada para el celular:** menú desplegable y botón flotante de WhatsApp que se esconde cuando ya está el formulario a la vista.
-- **Equipo, horarios, cómo llegar y preguntas frecuentes.**
+- **Pedir turno marcando la pieza:** el paciente toca en el odontograma la pieza que le molesta, elige qué necesita, el día y la franja horaria, y completa su nombre y obra social. El botón abre WhatsApp con el mensaje ya armado, por ejemplo "muela de abajo a la izquierda (pieza 36)".
+- **Abierto / cerrado en vivo:** muestra si el consultorio está atendiendo ahora, calculado con la zona horaria de Argentina.
+- **Así funciona:** cuatro pasos numerados sobre un arco que gira con flechas o con el teclado.
+- **Tratamientos:** tarjetas con foto que muestran la descripción al pasar el mouse. Al tocar una, se marca ese tratamiento en el formulario y la página lleva hasta él.
+- **Pensada para el celular:** botón flotante de WhatsApp que se esconde cuando el formulario ya está a la vista.
+- **Equipo, reseñas de ejemplo, horarios y preguntas frecuentes.**
 
 ## Accesibilidad
 
-Se revisó con criterios WCAG 2.1 AA:
-
-- Contraste de textos de 4.5:1 o más y bordes de controles de 3:1 o más, en ambos modos.
 - Enlace para saltar directo al formulario de turnos.
-- Botones y opciones de al menos 44 px de alto.
-- Navegación con teclado y menú que se cierra con Escape.
-- Estado "abierto / cerrado" anunciado a lectores de pantalla solo cuando cambia.
-- Respeta "reducir movimiento" del sistema.
+- Pasos navegables con las flechas del teclado y anunciados a lectores de pantalla.
+- Respeta "reducir movimiento" del sistema: saca los desplazamientos y deja solo fundidos.
 
 ## Tecnología
 
-- HTML, CSS y JavaScript sin frameworks ni proceso de build: un solo `index.html` y la carpeta `img/`.
-- CSS con variables y `light-dark()` para los dos modos.
-- Tipografía Atkinson Hyperlegible Next (Google Fonts).
+- HTML, CSS y JavaScript sin frameworks ni proceso de build: un solo `index.html` y las carpetas `img/` y `fonts/`.
+- Tipografías Big Shoulders Display y Figtree, servidas desde el propio sitio (licencia OFL en `fonts/`).
 - Publicada con GitHub Pages.
 
 ## Cómo verla en tu compu
