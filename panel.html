@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel del consultorio · Odontología Lapacho (ejemplo)</title>
+<meta name="description" content="Vista de ejemplo del panel donde el consultorio ve sus turnos del día y los recordatorios que reciben los pacientes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F3B34">
+<style>
+@font-face{font-family:"Big Shoulders";src:url(fonts/bsd-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Big Shoulders";src:url(fonts/bsd-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--selva:#0F3B34;--brand:#0F5C50;--menta:#7FD1BF;--lapacho:#C22F63;--lapacho2:#A3214F;--rosa:#FCE8EF;--agua:#EEF5F3;--tinta:#13201E;--tinta2:#4B5E5A;--linea:#D6E4E0;--oro:#E9C46A;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--agua);color:var(--tinta);font:16px/1.5 "Figtree",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+h1,h2{font-family:"Big Shoulders",Impact,sans-serif;text-transform:uppercase;line-height:.92;margin:0}
+h1{font-size:clamp(36px,5vw,60px);font-weight:900}
+h2{font-size:28px;font-weight:800}
+p{margin:0}
+:focus-visible{outline:3px solid var(--lapacho);outline-offset:3px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.top{background:var(--selva);color:#fff;padding:18px 0 22px}
+.top .fila{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.top .fila a{color:#DCEBE7}
+.ej{display:inline-block;background:var(--oro);color:var(--tinta);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px}
+.top h1{margin-top:14px}
+.top p.sub{color:#DCEBE7;margin-top:8px;max-width:60ch}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+@media(max-width:760px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cifra{background:#fff;border-top:3px solid var(--selva);padding:12px 14px}
+.cifra b{display:block;font-family:"Big Shoulders",Impact,sans-serif;font-weight:900;font-size:40px;line-height:1}
+.cifra span{color:var(--tinta2);font-size:14px}
+.grilla{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;padding-bottom:40px}
+@media(max-width:900px){.grilla{grid-template-columns:minmax(0,1fr)}}
+.caja{background:#fff;padding:18px 18px 8px}
+.caja .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.caja .cab span{color:var(--tinta2);font-size:14px}
+.turno{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--linea);padding:12px 0}
+.hora{font-family:"Big Shoulders",Impact,sans-serif;font-weight:800;font-size:24px}
+.quien b{display:block}
+.quien span{color:var(--tinta2);font-size:14px}
+.est{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:4px 9px;white-space:nowrap}
+.est.ok{background:#DDF3EC;color:var(--brand)}
+.est.esp{background:#FFF3D1;color:#7A5A00}
+.est.can{background:var(--rosa);color:var(--lapacho2)}
+.est.urg{background:var(--lapacho);color:#fff}
+.chat{background:#E9E3D8;padding:16px;display:flex;flex-direction:column;gap:10px}
+.burbuja{background:#fff;padding:10px 12px;max-width:92%;box-shadow:0 1px 0 rgba(0,0,0,.08);font-size:15px}
+.burbuja.yo{align-self:flex-end;background:#D9FDD3}
+.burbuja small{display:block;color:var(--tinta2);font-size:12px;text-align:right;margin-top:4px}
+.botones{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.botones span{flex:1;text-align:center;border:1.5px solid var(--brand);color:var(--brand);font-weight:700;padding:7px 10px;font-size:14px}
+.nota{color:var(--tinta2);font-size:14px;margin:12px 0 10px}
+.pie{padding:0 0 32px;color:var(--tinta2);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="fila"><span class="ej">Vista de ejemplo</span><a href="index.html">Volver a la web del consultorio</a></div>
+ <h1>Panel del consultorio</h1>
+ <p class="sub">Así ve el consultorio los turnos del día y los recordatorios que les llegan a los pacientes. Los nombres y los números son inventados.</p>
+</div></header>
+
+<main class="wrap">
+ <section class="cifras" aria-label="Resumen de la semana (ejemplo)">
+  <div class="cifra"><b>18</b><span>turnos esta semana</span></div>
+  <div class="cifra"><b>14</b><span>confirmados por WhatsApp</span></div>
+  <div class="cifra"><b>2</b><span>cancelados con aviso</span></div>
+  <div class="cifra"><b>3</b><span>pedidos nuevos desde la web</span></div>
+ </section>
+
+ <div class="grilla">
+  <section class="caja" aria-labelledby="ag-tit">
+   <div class="cab"><h2 id="ag-tit">Turnos de hoy</h2><span>Martes · Dra. Valeria Ríos</span></div>
+   <div class="turno"><span class="hora">8:30</span><span class="quien"><b>Laura G.</b><span>Control y limpieza · OSDE</span></span><span class="est ok">Confirmado</span></div>
+   <div class="turno"><span class="hora">9:15</span><span class="quien"><b>Martín P.</b><span>Muela de abajo a la izquierda (pieza 36) · Particular</span></span><span class="est ok">Confirmado</span></div>
+   <div class="turno"><span class="hora">10:00</span><span class="quien"><b>Sofía R.</b><span>Ortodoncia, control mensual · IPS Misiones</span></span><span class="est esp">Sin respuesta</span></div>
+   <div class="turno"><span class="hora">10:45</span><span class="quien"><b>Diego A.</b><span>Blanqueamiento · Particular</span></span><span class="est can">Canceló</span></div>
+   <div class="turno"><span class="hora">11:15</span><span class="quien"><b>Carla M.</b><span>Urgencia, pieza rota · Swiss Medical</span></span><span class="est urg">Urgencia</span></div>
+   <div class="turno"><span class="hora">16:00</span><span class="quien"><b>Tomás V.</b><span>Primera consulta · PAMI</span></span><span class="est ok">Confirmado</span></div>
+   <p class="nota">Cuando Diego canceló, el horario de las 10:45 quedó libre para otro pedido.</p>
+  </section>
+
+  <section class="caja" aria-labelledby="re-tit">
+   <div class="cab"><h2 id="re-tit">El recordatorio</h2><span>Se manda solo, el día anterior</span></div>
+   <div class="chat">
+    <div class="burbuja">Hola Tomás, te recordamos tu turno de mañana martes a las 16:00 en Odontología Lapacho, con la Dra. Ríos.<div class="botones"><span>Confirmar</span><span>Cancelar</span></div><small>Lunes 18:00</small></div>
+    <div class="burbuja yo">Confirmar<small>Lunes 18:20</small></div>
+    <div class="burbuja">¡Listo! Te esperamos mañana a las 16:00. Si te surge algo, avisanos por acá.<small>Lunes 18:20</small></div>
+   </div>
+   <p class="nota">Cuando el paciente confirma o cancela, el turno cambia de estado en el panel sin que nadie del consultorio tenga que contestar.</p>
+  </section>
+ </div>
+</main>
+<footer class="pie"><div class="wrap">Demo de panel para consultorios. Diseño y desarrollo: Matías Díaz. Todo lo que se muestra es de ejemplo.</div></footer>
+</body>
+</html>
