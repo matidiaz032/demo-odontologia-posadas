@@ -38,7 +38,7 @@ body{margin:0;background:var(--agua);color:var(--tinta);font:17px/1.55 "Figtree"
 img{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:3px}
 h1,h2,h3,.big{font-family:"Big Shoulders",Impact,sans-serif;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.005em}
-h2{font-size:clamp(44px,6vw,84px);font-weight:900}
+h2{font-size:clamp(44px,6vw,84px);font-weight:900;text-wrap:balance}
 h3{font-size:30px;font-weight:800;line-height:1}
 p{margin:0}
 .wrap{width:min(1220px,100% - 36px);margin-inline:auto}
@@ -68,18 +68,18 @@ p{margin:0}
 .turnero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 @media(max-width:960px){.turnero{grid-template-columns:minmax(0,1fr)}}
 .col-izq{padding:22px 24px 26px;border-right:3px solid var(--selva);display:flex;flex-direction:column}
-.claves{list-style:none;margin:auto 0 0;padding:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.claves{list-style:none;margin:auto 0 0;padding:18px 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .claves li{border-top:2px solid var(--selva);padding-top:10px;font-weight:600;font-size:15px;line-height:1.35}
 .claves b{display:block;font-family:"Big Shoulders",Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:22px;line-height:1;color:var(--lapacho);margin-bottom:4px}
 @media(max-width:620px){.claves{grid-template-columns:1fr;gap:10px}}
 @media(max-width:960px){.col-izq{border-right:0;border-bottom:3px solid var(--selva)}}
 .col-der{padding:22px 24px 26px;display:flex;flex-direction:column;gap:16px}
-.mes{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.mes{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .mes .big{font-size:clamp(40px,4.6vw,64px);font-weight:900;color:var(--selva)}
 .mes p{font-size:15.5px;color:var(--tinta2);max-width:36ch}
 
 /* odontograma */
-.lados{display:flex;justify-content:space-between;margin:12px 0 6px;color:var(--tinta2)}
+.lados{display:flex;justify-content:space-between;margin:auto 0 6px;color:var(--tinta2)}
 .arcada{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;position:relative}
 .arcada + .arcada{margin-top:8px}
 .arcada::after{content:"";position:absolute;top:-4px;bottom:-4px;left:50%;border-left:2px dashed var(--linea);pointer-events:none}
@@ -132,7 +132,7 @@ legend{margin-bottom:8px;padding:0}
 .os-res{font-size:14px;font-weight:600;min-height:1.4em;margin-top:4px;color:var(--tinta2)}
 .os-res.si{color:var(--brand)}
 .os-res .ej{font-weight:400}
-.urgente{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;border:2px solid var(--lapacho);color:var(--lapacho2);background:var(--rosa);text-decoration:none;padding:12px 14px;font-weight:700;transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.urgente{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;border:2px solid var(--lapacho);color:var(--lapacho2);background:var(--rosa);text-decoration:none;padding:12px 14px;font-weight:700;transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
 .urgente small{display:block;font-weight:400;color:var(--tinta2);font-size:14px}
 .urgente .ir{font-family:"Big Shoulders",Impact,sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;white-space:nowrap}
 .urgente:active{transform:scale(0.97)}
@@ -313,7 +313,7 @@ details p{padding:0 22px 20px;color:var(--tinta2);max-width:68ch}
    <fieldset><legend class="rot">Qué día</legend><div class="ops" id="dias"></div></fieldset>
    <fieldset><legend class="rot">Franja</legend><div class="ops" id="op-fr"></div></fieldset>
    <div class="campos">
-    <label class="campo" for="nom"><span class="rot">Tu nombre</span><input id="nom" type="text" autocomplete="given-name"></label>
+    <label class="campo" for="nom"><span class="rot">Tu nombre</span><input id="nom" name="nombre" type="text" autocomplete="given-name"></label>
     <label class="campo" for="os"><span class="rot">Obra social, si tenés</span><input id="os" type="text" autocomplete="off" list="os-lista" aria-describedby="os-res"><datalist id="os-lista"></datalist><span class="os-res" id="os-res" aria-live="polite"></span></label>
    </div>
    <a class="enviar" id="enviar" href="https://wa.me/5491144089956" target="_blank" rel="noopener" aria-describedby="aviso">
@@ -363,7 +363,7 @@ details p{padding:0 22px 20px;color:var(--tinta2);max-width:68ch}
  <div class="horas" id="horas"></div>
  <div class="datos">
   <div><b class="rot">Dónde estamos</b>Posadas, Misiones. <a href="https://www.google.com/maps/search/?api=1&amp;query=Posadas%2C%20Misiones" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
-  <div><b class="rot">WhatsApp y teléfono</b><a href="https://wa.me/5491144089956">+54 9 11 4408-9956</a><br>Por una urgencia, escribinos antes de venir.</div>
+  <div><b class="rot">WhatsApp y teléfono</b><a href="https://wa.me/5491144089956">+54 9 11 4408-9956</a><br><a href="tel:+5491144089956">Llamar por teléfono</a><br>Por una urgencia, escribinos antes de venir.</div>
   <div><b class="rot">Antes de venir</b>Llegá 10 minutos antes y traé la credencial de tu obra social, si tenés, y los estudios previos.</div>
  </div>
 </div></section>
